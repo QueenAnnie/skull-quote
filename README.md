@@ -6,7 +6,7 @@ A public estimate page for AR Skulls (Ané Remmers). Clients pick a species, the
 - **Which price list is live:** `pricing` in `data.js` (`"temp"` or `"main"`). The original pricing is also saved on the `original-pricing` branch.
 - **Estimate or fixed price:** the `estimate` switches in `data.js`.
 - **Holiday banner:** `holidayResumes` in `data.js`. It hides itself after that date.
-- **Photos:** see `photos/README.md`.
+- **Photos:** see `photos/README.md`. Species photos go straight to `main` (no branch). Price and wording changes go on a branch and are only merged after Ané says so.
 - **Languages:** English by default, with an AF switch. The text is at the top of `app.js`.
 
 After changing `app.js`, `data.js` or `styles.css`, bump the `?v=` number on their links in `index.html`, so phones load the new version instead of an old saved copy.
