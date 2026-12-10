@@ -1,0 +1,93 @@
+# Skull Quote: User Requirements Specification (URS)
+
+**Owner:** Ané Remmers, AR Skulls (Johannesburg), arskulls.com
+**Version:** 1.0, 10 December 2026
+**Status:** Built, awaiting Ané's review before going live
+
+---
+
+## 1. Purpose
+
+A public web page where potential clients can build their own **estimate** for a hand-painted skull, without waiting for Ané to reply. It is especially for times when Ané is away (for example, on holiday until 9 January 2027).
+
+The estimate is not a final quote. Ané confirms every final quote personally.
+
+## 2. Users
+
+| User | Need |
+|---|---|
+| Potential client (public) | Pick a species and options, see a clear estimate, and send it to Ané easily. |
+| Ané (owner) | Receive estimates on WhatsApp, update prices and text easily, and keep private business figures private. |
+
+## 3. Voice and tone
+
+- **UR-01** The page speaks in the first person ("I", "Ek"), never "we". Clients deal with Ané as a person, not a company.
+- **UR-02** The look and feel follows arskulls.com: dark, bold, gallery-like, with uppercase headings and gold/bronze accents.
+
+## 4. Language
+
+- **UR-03** Afrikaans is the default language.
+- **UR-04** A visible switch lets the client change to English (and back). The page remembers the choice on that device.
+
+## 5. Holiday notice
+
+- **UR-05** A banner shows: "I'm currently on holiday and will only resume after 9 January" (and the Afrikaans equivalent).
+- **UR-06** The banner shows no other dates. It hides itself automatically once the resume date has passed.
+
+## 6. Quote flow
+
+The client works through these steps in order. Each step appears once the previous one is answered.
+
+1. **Species**: choose from the species list. A photo of the species is shown (see section 8).
+2. **The skull**: "I have my own skull" or "Please source a skull for me".
+3. **Cleaning**: always included (see section 7).
+4. **Shipping**: no shipping, or Small, Medium or Large.
+5. **Extras** (optional): Trophy Care, Pedestal mounts (S/M/L), Rush fee.
+6. **Details** (optional): the client's name and any ideas or art style.
+7. **Estimate**: a line-by-line breakdown and a total, then the WhatsApp button.
+
+## 7. Pricing rules
+
+- **UR-07 Artwork**: one price per species, shown as an estimate. The art style does not change the estimate; Ané sets the final art price.
+- **UR-08 Sourcing**: available only for species Ané can source. For those species, the quote adds:
+  - the skull cost (an estimate), and
+  - a non-refundable R300 booking fee, credited to the client if the project is completed.
+- **UR-09 Sourcing unavailable**: Ankole, Barbary, Hippo, Hyena, Leopard, Lion, Rhino and Roe Deer cannot be sourced. For these, the option is greyed out with a note that the client needs their own skull.
+- **UR-10 Cleaning**: every quote includes cleaning at the species' cleaning price. This is the **only fixed price** on the page. It carries the note: "Once your skull arrives I assess it. If it was already cleaned properly, this cost falls away."
+- **UR-11 Cleaned by Skull Taxidermists**: if the client has their own skull, they can tick "My skull was cleaned by Skull Taxidermists" (with a link to skulltaxidermists.co.za). Cleaning is then removed from the quote. A skull Ané sources always includes cleaning.
+- **UR-12 Shipping**: Small R300, Medium R600, Large R800, all estimates. "No shipping needed" is R0.
+- **UR-13 Extras**: Trophy Care 100ml R150; Pedestal mount Small R350, Medium R650, Large R750; Rush fee R1,000. All are estimates.
+- **UR-14 Wording**: everything except cleaning is labelled an estimate. The total is labelled "Estimated total". The page states: "All amounts are estimates, except cleaning. I confirm your final quote personally when I'm back from holiday."
+- **UR-15 Changing later**: each price type can be switched between "estimate" and "fixed price" with one setting, without code changes.
+
+## 8. Species photos
+
+- **UR-16** Each species has a photo slot. Until a photo is added, a gold skull placeholder shows with "Photos of each species are coming soon".
+- **UR-17** Ané supplies photos over time, preferably her own work, and they are added in batches.
+
+## 9. Sending the estimate
+
+- **UR-18** The estimate shows on screen first.
+- **UR-19** One button, "Send this estimate to me on WhatsApp", opens WhatsApp to +27 74 524 4250 with the full estimate already typed in: name (if given), species, skull choice, each line, the total and the client's ideas. The client only presses send.
+- **UR-20** No email option.
+
+## 10. Privacy and data
+
+- **UR-21** The site is public. It contains **only client-facing prices**. Ané's costs (including what she pays Skull Taxidermists) and margins must never be added to this site or repo.
+- **UR-22** The page stores nothing about clients. Nothing is sent anywhere except through the WhatsApp message the client chooses to send.
+
+## 11. Maintenance
+
+- **UR-23** All prices, the WhatsApp number, the holiday date and the estimate/fixed switches live in a single file (`data.js`).
+- **UR-24** Prices are copied by hand from Ané's CRM when they change, usually once or twice a year when the cleaning price list changes. The site does not connect to the CRM.
+- **UR-25** Hosting is GitHub Pages, at no cost. Changes go live a minute or two after they are saved to the repo.
+
+## 12. Devices
+
+- **UR-26** The page must work well on phones (most clients) and on desktop.
+
+## 13. Open items
+
+- Ané to check the Afrikaans wording and species names.
+- Ané to supply species photos.
+- Decide whether to link to Skull Quote from arskulls.com.
