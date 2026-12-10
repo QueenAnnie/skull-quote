@@ -18,7 +18,8 @@
       cleanNote: "Sodra ek jou skedel ontvang, assesseer ek dit. As dit reeds behoorlik skoongemaak is, val hierdie koste weg.",
       brandon: "My skedel is deur Skull Taxidermists skoongemaak",
       s4: "Versending", shipNone: "Geen versending nodig nie", shipS: "Klein", shipM: "Medium", shipL: "Groot",
-      shipNote: "Versendingskoste is 'n skatting en hang af van die grootte van die skedel.",
+      shipNote: "Versending is vir jou hele bestelling. Dit is 'n skatting en hang af van die grootte van die pakkie.",
+      yourSkulls: "Jou skedels", newSkull: "Nuwe skedel", addSkull: "+ Voeg nog 'n skedel by", skullWord: "Skedel", subtotal: "Subtotaal", removeSkull: "Verwyder", addNote: "Wil jy meer as een skedel laat doen? Voeg hulle een vir een by.",
       s5: "Ekstras (opsioneel)",
       s6: "Jou besonderhede", namePh: "Jou naam en van (verpligtend)", needName: "Vul asseblief jou naam in sodat jy jou skatting kan stuur.", notesPh: "Enige idees of 'n kunsstyl wat jy in gedagte het?",
       sumTitle: "Jou skatting", total: "Geskatte totaal",
@@ -50,7 +51,8 @@
       cleanNote: "Once your skull arrives I assess it. If it was already cleaned properly, this cost falls away.",
       brandon: "My skull was cleaned by Skull Taxidermists",
       s4: "Shipping", shipNone: "No shipping needed", shipS: "Small", shipM: "Medium", shipL: "Large",
-      shipNote: "Shipping is an estimate and depends on the size of the skull.",
+      shipNote: "Shipping is for your whole order. It's an estimate and depends on the size of the parcel.",
+      yourSkulls: "Your skulls", newSkull: "New skull", addSkull: "+ Add another skull", skullWord: "Skull", subtotal: "Subtotal", removeSkull: "Remove", addNote: "Want more than one skull done? Add them one at a time.",
       s5: "Extras (optional)",
       s6: "Your details", namePh: "Your name and surname (required)", needName: "Please fill in your name so you can send your estimate.", notesPh: "Any ideas or an art style you have in mind?",
       sumTitle: "Your estimate", total: "Estimated total",
@@ -72,7 +74,11 @@
   /* ---------------- State ---------------- */
   var lang = "en";
   try { var saved = localStorage.getItem("sq-lang"); if (saved === "en" || saved === "af") lang = saved; } catch (e) {}
-  var S = { sp: null, skull: null, brandon: false, ship: "none", addons: {}, finish: {} };
+  // An order holds one or more skulls; shipping, name and notes belong to the whole order.
+  function newSkull() { return { sp: null, skull: null, brandon: false, addons: {}, finish: {} }; }
+  var S = { skulls: [newSkull()], cur: 0, ship: "none" };
+  function K() { return S.skulls[S.cur]; }
+  function complete(k) { return k.sp !== null && k.skull !== null; }
   var TEMP = D.pricing === "temp";
 
   // Art price for a species: the main price, or (temp) a discounted base plus % extras.
@@ -111,7 +117,6 @@
     renderHoliday();
     renderSpeciesList();
     renderShip();
-    renderAddons();
     render();
   }
 
@@ -130,7 +135,7 @@
       .sort(function (a, b) { return a.n.localeCompare(b.n, lang); });
     sel.innerHTML = '<option value="">' + esc(t("pick")) + "</option>" +
       list.map(function (o) { return '<option value="' + o.i + '">' + esc(o.n) + "</option>"; }).join("");
-    sel.value = S.sp === null ? "" : String(S.sp);
+    sel.value = K().sp === null ? "" : String(K().sp);
   }
 
   function renderShip() {
@@ -145,47 +150,86 @@
   }
 
   function renderAddons() {
+    var k = K();
     $("addonChoices").innerHTML = D.addons.filter(function (a) { return !a.hidden; }).map(function (a) {
-      return '<label class="choice"><input type="checkbox" data-addon="' + a.id + '"' + (S.addons[a.id] ? " checked" : "") +
+      return '<label class="choice"><input type="checkbox" data-addon="' + a.id + '"' + (k.addons[a.id] ? " checked" : "") +
         "><span>" + esc(lang === "af" ? a.af : a.en) + '</span><span class="price">' + money(a.price) + "</span></label>";
     }).join("");
   }
 
   /* ---------------- Quote ---------------- */
-  function buildLines() {
-    var s = D.species[S.sp], L = [], total = 0;
+  // Lines for one skull (shipping is added once, for the whole order).
+  function skullLines(k) {
+    var s = D.species[k.sp], L = [], total = 0;
     function add(label, amt, tg) { L.push({ label: label, amt: amt, tag: tg }); total += amt; }
 
     var a = art(s);
     // Art finishes are folded into one artwork amount, so their prices are never shown separately.
-    var chosen = a.extras.filter(function (x) { return S.finish[x.id]; });
+    var chosen = a.extras.filter(function (x) { return k.finish[x.id]; });
     var artTotal = chosen.reduce(function (sum, x) { return sum + x.price; }, a.base);
     var artLabel = chosen.length
       ? t("lArt").replace(/\)$/, ", " + chosen.map(function (x) { return x.label.toLowerCase(); }).join(", ") + ")")
       : t("lArt");
     add(artLabel, artTotal, tag("art"));
-    if (S.skull === "source") {
+    if (k.skull === "source") {
       add(t("lSource"), s[4], tag("sourcing"));
       add(t("lFee"), D.sourcingFee, t("feeTag"));
     }
-    if (S.skull === "own" && S.brandon) {
+    if (k.skull === "own" && k.brandon) {
       L.push({ label: t("lCleanSkip"), amt: null, tag: "" });
     } else {
       add(t("lClean"), s[3], t("cleanTag"));
     }
-    if (S.ship !== "none") {
-      var sh = D.shipping.filter(function (x) { return x.id === S.ship; })[0];
-      var nm = { S: t("shipS"), M: t("shipM"), L: t("shipL") }[S.ship];
-      add(t("lShip") + " (" + t("lSize") + ": " + nm.toLowerCase() + ")", sh.price, tag("shipping"));
-    }
-    D.addons.forEach(function (a) { if (S.addons[a.id] && !a.hidden) add(lang === "af" ? a.af : a.en, a.price, tag("addons")); });
+    D.addons.forEach(function (x) { if (k.addons[x.id] && !x.hidden) add(lang === "af" ? x.af : x.en, x.price, tag("addons")); });
     return { lines: L, total: total };
   }
 
+  function skullTitle(k, i) {
+    return t("skullWord") + " " + (i + 1) + ": " + spName(D.species[k.sp]) + " (" + (k.skull === "own" ? t("waOwn") : t("waSourced")) + ")";
+  }
+
+  function buildOrder() {
+    var groups = [], total = 0;
+    S.skulls.forEach(function (k, i) {
+      if (!complete(k)) return;
+      var q = skullLines(k);
+      groups.push({ title: skullTitle(k, i), lines: q.lines, total: q.total });
+      total += q.total;
+    });
+    var ship = null;
+    if (S.ship !== "none") {
+      var sh = D.shipping.filter(function (x) { return x.id === S.ship; })[0];
+      var nm = { S: t("shipS"), M: t("shipM"), L: t("shipL") }[S.ship];
+      ship = { label: t("lShip") + " (" + t("lSize") + ": " + nm.toLowerCase() + ")", amt: sh.price, tag: tag("shipping") };
+      total += sh.price;
+    }
+    return { groups: groups, ship: ship, total: total };
+  }
+
+  function renderTabs() {
+    var bar = $("skullBar");
+    bar.hidden = S.skulls.length < 2;
+    if (bar.hidden) return;
+    $("skullTabs").innerHTML = S.skulls.map(function (k, i) {
+      var label = (i + 1) + ". " + (k.sp === null ? t("newSkull") : spName(D.species[k.sp]));
+      return '<span class="tab' + (i === S.cur ? " on" : "") + '"><button type="button" data-tab="' + i + '">' + esc(label) + "</button>" +
+        '<button type="button" class="x" data-remove="' + i + '" aria-label="' + esc(t("removeSkull")) + '">×</button></span>';
+    }).join("");
+  }
+
+  function row(l) {
+    return "<tr><td>" + esc(l.label) + (l.tag ? '<span class="tag">' + esc(l.tag) + "</span>" : "") +
+      '</td><td class="amt">' + (l.amt === null ? "-" : money(l.amt)) + "</td></tr>";
+  }
+
   function render() {
-    var has = S.sp !== null;
-    var s = has ? D.species[S.sp] : null;
+    var k = K();
+    var has = k.sp !== null;
+    var s = has ? D.species[k.sp] : null;
     var canSource = has && s[4] !== null;
+
+    renderTabs();
+    $("species").value = has ? String(k.sp) : "";
 
     // photo
     var img = $("photo");
@@ -195,72 +239,100 @@
       img.onerror = function () { img.onerror = null; img.src = PLACEHOLDER; $("photoWrap").querySelector("p").hidden = false; };
       img.onload = function () { if (img.src !== PLACEHOLDER) $("photoWrap").querySelector("p").hidden = true; };
       $("photoWrap").querySelector("p").hidden = false;
-      img.src = "photos/" + slug(s[0]) + ".jpg";
+      var want = "photos/" + slug(s[0]) + ".jpg";
+      if (img.getAttribute("data-want") !== want) { img.setAttribute("data-want", want); img.src = want; }
     }
 
     $("stepSkull").hidden = !has;
-    if (has && !canSource && S.skull === "source") S.skull = null;
+    if (has && !canSource && k.skull === "source") k.skull = null;
     $("sourceChoice").classList.toggle("disabled", !canSource);
     document.querySelector('input[name=skull][value=source]').disabled = !canSource;
     $("noSource").hidden = !has || canSource;
-    $("sourceNote").hidden = S.skull !== "source";
-    document.querySelectorAll("input[name=skull]").forEach(function (r) { r.checked = r.value === S.skull; });
+    $("sourceNote").hidden = k.skull !== "source";
+    document.querySelectorAll("input[name=skull]").forEach(function (r) { r.checked = r.value === k.skull; });
 
-    var go = has && S.skull !== null;
-    ["stepClean", "stepShip", "stepAddons", "stepNotes", "summary"].forEach(function (id) { $(id).hidden = !go; });
+    var go = complete(k);
+    ["stepClean", "stepAddons", "addMore"].forEach(function (id) { $(id).hidden = !go; });
     $("stepFinish").hidden = !go || !TEMP;
+    var any = S.skulls.some(complete);
+    ["stepShip", "stepNotes", "summary"].forEach(function (id) { $(id).hidden = !any; });
     var n = 0;
     document.querySelectorAll("main .card").forEach(function (c) { var el = c.querySelector(".n"); if (el && !c.hidden) el.textContent = ++n; });
-    if (!go) return;
 
-    if (TEMP) {
-      $("finishChoices").innerHTML = art(s).extras.map(function (x) {
-        return '<label class="choice"><input type="checkbox" data-finish="' + x.id + '"' + (S.finish[x.id] ? " checked" : "") +
-          "><span>" + esc(x.label) + "</span></label>";
-      }).join("");
+    if (go) {
+      if (TEMP) {
+        $("finishChoices").innerHTML = art(s).extras.map(function (x) {
+          return '<label class="choice"><input type="checkbox" data-finish="' + x.id + '"' + (k.finish[x.id] ? " checked" : "") +
+            "><span>" + esc(x.label) + "</span></label>";
+        }).join("");
+      }
+      $("brandonChoice").hidden = k.skull !== "own";
+      $("brandon").checked = k.brandon;
+      renderAddons();
     }
+    if (!any) return;
 
-    $("brandonChoice").hidden = S.skull !== "own";
-    $("brandon").checked = S.brandon;
+    var o = buildOrder(), multi = o.groups.length > 1, html = "";
+    o.groups.forEach(function (g) {
+      html += '<tr class="grp"><td colspan="2">' + esc(g.title) + "</td></tr>" + g.lines.map(row).join("");
+      if (multi) html += '<tr class="sub"><td>' + esc(t("subtotal")) + '</td><td class="amt">' + money(g.total) + "</td></tr>";
+    });
+    if (o.ship) html += row(o.ship).replace("<tr>", '<tr class="order">');
+    $("lines").innerHTML = html;
+    $("totalVal").textContent = money(o.total);
 
-    var q = buildLines();
-    $("lines").innerHTML = q.lines.map(function (l) {
-      return "<tr><td>" + esc(l.label) + (l.tag ? '<span class="tag">' + esc(l.tag) + "</span>" : "") +
-        '</td><td class="amt">' + (l.amt === null ? "-" : money(l.amt)) + "</td></tr>";
-    }).join("");
-    $("totalVal").textContent = money(q.total);
     var hasName = $("name").value.trim() !== "";
     $("needName").hidden = hasName;
     $("wa").classList.toggle("disabled", !hasName);
     $("wa").setAttribute("aria-disabled", hasName ? "false" : "true");
-    $("wa").href = hasName ? "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(buildMessage(q)) : "#";
+    $("wa").href = hasName ? "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(buildMessage(o)) : "#";
   }
 
-  function buildMessage(q) {
-    var s = D.species[S.sp], name = $("name").value.trim(), notes = $("notes").value.trim();
+  function buildMessage(o) {
+    var name = $("name").value.trim(), notes = $("notes").value.trim(), multi = o.groups.length > 1;
     var m = t("waHello") + "\n\n";
-    if (name) m += t("waName") + ": " + name + "\n";
-    m += t("waSpecies") + ": " + spName(s) + "\n";
-    m += t("waSkull") + ": " + (S.skull === "own" ? t("waOwn") : t("waSourced")) + "\n\n";
-    q.lines.forEach(function (l) { m += "- " + l.label + (l.amt === null ? "" : ": " + money(l.amt)) + "\n"; });
-    m += "\n" + t("waTotal") + ": " + money(q.total) + "\n";
+    if (name) m += t("waName") + ": " + name + "\n\n";
+    o.groups.forEach(function (g) {
+      m += "*" + g.title + "*\n";
+      g.lines.forEach(function (l) { m += "- " + l.label + (l.amt === null ? "" : ": " + money(l.amt)) + "\n"; });
+      if (multi) m += t("subtotal") + ": " + money(g.total) + "\n";
+      m += "\n";
+    });
+    if (o.ship) m += "- " + o.ship.label + ": " + money(o.ship.amt) + "\n\n";
+    m += "*" + t("waTotal") + ": " + money(o.total) + "*\n";
     if (notes) m += "\n" + t("waNotes") + ": " + notes + "\n";
     return m;
   }
 
+  function toTop() { $("stepSpecies").scrollIntoView({ behavior: "smooth", block: "start" }); }
+
   /* ---------------- Events ---------------- */
   document.addEventListener("change", function (e) {
-    var el = e.target;
-    if (el.id === "species") { S.sp = el.value === "" ? null : Number(el.value); }
-    else if (el.name === "skull") { S.skull = el.value; if (S.skull !== "own") S.brandon = false; }
-    else if (el.id === "brandon") { S.brandon = el.checked; }
+    var el = e.target, k = K();
+    if (el.id === "species") { k.sp = el.value === "" ? null : Number(el.value); }
+    else if (el.name === "skull") { k.skull = el.value; if (k.skull !== "own") k.brandon = false; }
+    else if (el.id === "brandon") { k.brandon = el.checked; }
     else if (el.name === "ship") { S.ship = el.value; }
-    else if (el.dataset && el.dataset.addon) { S.addons[el.dataset.addon] = el.checked; }
-    else if (el.dataset && el.dataset.finish) { S.finish[el.dataset.finish] = el.checked; }
+    else if (el.dataset && el.dataset.addon) { k.addons[el.dataset.addon] = el.checked; }
+    else if (el.dataset && el.dataset.finish) { k.finish[el.dataset.finish] = el.checked; }
     else return;
     render();
   });
   document.addEventListener("input", function (e) { if (e.target.id === "name" || e.target.id === "notes") render(); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.id === "addSkull") {
+      S.skulls.push(newSkull()); S.cur = S.skulls.length - 1; render(); toTop();
+    } else if (b.dataset.tab !== undefined) {
+      S.cur = Number(b.dataset.tab); render(); toTop();
+    } else if (b.dataset.remove !== undefined) {
+      var i = Number(b.dataset.remove);
+      S.skulls.splice(i, 1);
+      if (S.cur >= i && S.cur > 0) S.cur--;
+      render();
+    }
+  });
   // The WhatsApp button only works once a name is filled in.
   $("wa").addEventListener("click", function (e) {
     if ($("name").value.trim() !== "") return;

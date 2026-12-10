@@ -96,3 +96,23 @@ td .tag { display: block; font-size: 15px; color: var(--muted); font-style: ital
 
 footer { text-align: center; padding: 24px 16px 40px; color: var(--muted); font-size: 17px; letter-spacing: 1px; }
 footer a:hover { color: var(--stone); }
+
+/* Several skulls in one order */
+.skullbar { margin: 18px 0 0; }
+.skullbar .small { margin: 0 0 8px; text-transform: uppercase; letter-spacing: 2px; font-style: normal; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.tab.on { border-color: var(--stone); background: #171612; }
+.tab button { background: none; border: 0; cursor: pointer; padding: 7px 4px 7px 14px; color: var(--ink); }
+.tab button.x { padding: 7px 12px 7px 6px; color: var(--muted); font-size: 20px; line-height: 1; }
+.tab button.x:hover { color: var(--stone); }
+.addmore { margin: 18px 0; text-align: center; }
+.addmore button {
+  width: 100%; padding: 14px; cursor: pointer; border-radius: 10px; font-size: 19px; font-weight: 600;
+  background: transparent; color: var(--stone); border: 1px dashed var(--stone);
+}
+.addmore button:hover { background: #171612; }
+tr.grp td { padding-top: 16px; border-bottom: 1px solid #4a4840; color: var(--stone); text-transform: uppercase; letter-spacing: 1px; font-size: 16px; }
+tr.sub td { font-weight: 600; color: var(--stone); }
+tr.sub td:first-child { font-style: italic; }
+tr.order td { padding-top: 16px; border-top: 1px solid #4a4840; }
