@@ -90,6 +90,9 @@ td .tag { display: block; font-size: 15px; color: var(--muted); font-style: ital
   background: var(--stone); color: #000; border-radius: 10px; font-weight: 600; font-size: 20px; letter-spacing: .5px;
 }
 .wa:hover { background: #e0ddc8; }
+.wa.disabled { opacity: .4; cursor: not-allowed; }
+.wa.disabled:hover { background: var(--stone); }
+#needName { color: var(--stone); margin-top: 16px; }
 
 footer { text-align: center; padding: 24px 16px 40px; color: var(--muted); font-size: 17px; letter-spacing: 1px; }
 footer a:hover { color: var(--stone); }

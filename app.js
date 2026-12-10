@@ -20,7 +20,7 @@
       s4: "Versending", shipNone: "Geen versending nodig nie", shipS: "Klein", shipM: "Medium", shipL: "Groot",
       shipNote: "Versendingskoste is 'n skatting en hang af van die grootte van die skedel.",
       s5: "Ekstras (opsioneel)",
-      s6: "Jou besonderhede (opsioneel)", namePh: "Jou naam", notesPh: "Enige idees of 'n kunsstyl wat jy in gedagte het?",
+      s6: "Jou besonderhede", namePh: "Jou naam en van (verpligtend)", needName: "Vul asseblief jou naam in sodat jy jou skatting kan stuur.", notesPh: "Enige idees of 'n kunsstyl wat jy in gedagte het?",
       sumTitle: "Jou skatting", total: "Geskatte totaal",
       disclaimer: "Alle bedrae is skattings, behalwe skoonmaak. Ek bevestig jou finale kwotasie persoonlik wanneer ek terug is van vakansie.",
       sendWa: "Stuur hierdie skatting aan my op WhatsApp",
@@ -52,7 +52,7 @@
       s4: "Shipping", shipNone: "No shipping needed", shipS: "Small", shipM: "Medium", shipL: "Large",
       shipNote: "Shipping is an estimate and depends on the size of the skull.",
       s5: "Extras (optional)",
-      s6: "Your details (optional)", namePh: "Your name", notesPh: "Any ideas or an art style you have in mind?",
+      s6: "Your details", namePh: "Your name and surname (required)", needName: "Please fill in your name so you can send your estimate.", notesPh: "Any ideas or an art style you have in mind?",
       sumTitle: "Your estimate", total: "Estimated total",
       disclaimer: "All amounts are estimates, except cleaning. I confirm your final quote personally when I'm back from holiday.",
       sendWa: "Send this estimate to me on WhatsApp",
@@ -229,7 +229,11 @@
         '</td><td class="amt">' + (l.amt === null ? "-" : money(l.amt)) + "</td></tr>";
     }).join("");
     $("totalVal").textContent = money(q.total);
-    $("wa").href = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(buildMessage(q));
+    var hasName = $("name").value.trim() !== "";
+    $("needName").hidden = hasName;
+    $("wa").classList.toggle("disabled", !hasName);
+    $("wa").setAttribute("aria-disabled", hasName ? "false" : "true");
+    $("wa").href = hasName ? "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(buildMessage(q)) : "#";
   }
 
   function buildMessage(q) {
@@ -257,6 +261,13 @@
     render();
   });
   document.addEventListener("input", function (e) { if (e.target.id === "name" || e.target.id === "notes") render(); });
+  // The WhatsApp button only works once a name is filled in.
+  $("wa").addEventListener("click", function (e) {
+    if ($("name").value.trim() !== "") return;
+    e.preventDefault();
+    $("name").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("name").focus();
+  });
   document.querySelectorAll(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
       lang = b.dataset.lang;

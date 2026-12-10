@@ -44,7 +44,7 @@ The client works through these steps in order. Each step appears once the previo
 4. **Cleaning**: always included (see section 7).
 5. **Shipping**: no shipping, or Small, Medium or Large.
 6. **Extras** (optional): Trophy Care, Pedestal mounts (S/M/L), Rush fee.
-7. **Details** (optional): the client's name and any ideas or art style.
+7. **Details**: the client's name and surname (**required**) and any ideas or art style (optional).
 8. **Estimate**: a line-by-line breakdown and a total, then the WhatsApp button.
 
 ## 7. Pricing rules
@@ -77,6 +77,7 @@ The client works through these steps in order. Each step appears once the previo
 
 - **UR-18** The estimate shows on screen first.
 - **UR-19** One button, "Send this estimate to me on WhatsApp", opens WhatsApp to +27 74 524 4250 with the full estimate already typed in: name (if given), species, skull choice, each line, the total and the client's ideas. The client only presses send.
+- **UR-19a** The client must fill in their name before the WhatsApp button works. Until then the button is greyed out, with a note asking for their name; tapping it jumps to the name field.
 - **UR-20** No email option.
 
 ## 10. Privacy and data
