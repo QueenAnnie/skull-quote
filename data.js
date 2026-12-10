@@ -49,7 +49,7 @@ window.SQ_DATA = {
     ["Angora", "Angora", 6000, 1200, 500],
     ["Ankole", "Ankole", 7550, 1510, null],
     ["Baboon", "Bobbejaan", 4000, 1000, 800],
-    ["Barbary", "Barbary", 7600, 1900, null],
+    ["Barbary sheep", "Bergskaap", 7600, 1900, null],
     ["Blesbok/Bontebok", "Blesbok/Bontebok", 4000, 1000, 350],
     ["Buffalo", "Buffel", 8200, 2000, 5000],
     ["Bushbuck", "Bosbok", 4000, 1000, 500],

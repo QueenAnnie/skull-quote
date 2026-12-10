@@ -67,7 +67,7 @@ The client works through these steps in order. Each step appears once the previo
 - **UR-08 Sourcing**: available only for species Ané can source. For those species, the quote adds:
   - the skull cost (an estimate), and
   - a non-refundable R300 booking fee, credited to the client if the project is completed.
-- **UR-09 Sourcing unavailable**: Ankole, Barbary, Hippo, Hyena, Leopard, Lion, Rhino and Roe Deer cannot be sourced. For these, the option is greyed out with a note that the client needs their own skull.
+- **UR-09 Sourcing unavailable**: Ankole, Barbary sheep, Hippo, Hyena, Leopard, Lion, Rhino and Roe Deer cannot be sourced. For these, the option is greyed out with a note that the client needs their own skull.
 - **UR-10 Cleaning**: every quote includes cleaning at the species' cleaning price. This is the **only fixed price** on the page. It carries the note: "Once your skull arrives I assess it. If it was already cleaned properly, this cost falls away. If your skull was cleaned by Skull Taxidermists, the cost also falls away: just tick the box below."
 - **UR-11 Cleaned by Skull Taxidermists**: if the client has their own skull, they can tick "My skull was cleaned by Skull Taxidermists" (with a link to skulltaxidermists.co.za). Cleaning is then removed from the quote. A skull Ané sources always includes cleaning.
 - **UR-12 Shipping**: Small R300, Medium R600, Large R800, all estimates. "No shipping needed" is R0.
