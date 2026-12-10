@@ -43,16 +43,16 @@ The client works through these steps in order. Each step appears once the previo
 3. **Art finishes** (optional, temporary pricing only): texture, gold leaf, flower crown.
 4. **Cleaning**: always included (see section 7).
 5. **Extras** (optional): Trophy Care, Pedestal mounts (S/M/L), Rush fee.
-6. **Shipping** (for the whole order): no shipping, or Small, Medium or Large.
+6. **Shipping** (per skull, each in its own parcel): no shipping, or Small, Medium or Large.
 7. **Details**: the client's name and surname (**required**) and any ideas or art style (optional).
 8. **Estimate**: a line-by-line breakdown and a total, then the WhatsApp button.
 
 ### Several skulls in one order
 
-- **UR-06a** A client can quote for several skulls in one go. After the extras step, "+ Add another skull" starts the next skull from step 1. Each skull has its own species, skull choice, art finishes, cleaning and extras.
+- **UR-06a** A client can quote for several skulls in one go. After the shipping step, "+ Add another skull" starts the next skull from step 1. Each skull has its own species, skull choice, art finishes, cleaning, extras and shipping.
 - **UR-06b** Once there is more than one skull, a row of tabs at the top shows them ("1. Kudu", "2. Impala"). Tapping one opens it for changes; × removes it.
-- **UR-06c** Shipping, the client's name and their notes are for the **whole order**, not per skull.
-- **UR-06d** The estimate (on screen and in WhatsApp) lists each skull under its own heading with its lines and a subtotal, then shipping, then the estimated total. With only one skull, the subtotal is left out.
+- **UR-06c** Every skull ships in **its own parcel**, so shipping is chosen and charged per skull. The client's name and notes are for the whole order.
+- **UR-06d** The estimate (on screen and in WhatsApp) lists each skull under its own heading with its lines (shipping included) and a subtotal, then the estimated total. With only one skull, the subtotal is left out.
 
 ## 7. Pricing rules
 

@@ -18,7 +18,7 @@
       cleanNote: "Sodra ek jou skedel ontvang, assesseer ek dit. As dit reeds behoorlik skoongemaak is, val hierdie koste weg.",
       brandon: "My skedel is deur Skull Taxidermists skoongemaak",
       s4: "Versending", shipNone: "Geen versending nodig nie", shipS: "Klein", shipM: "Medium", shipL: "Groot",
-      shipNote: "Versending is vir jou hele bestelling. Dit is 'n skatting en hang af van die grootte van die pakkie.",
+      shipNote: "Elke skedel word in sy eie pakkie gestuur. Versending is 'n skatting en hang af van die grootte van die skedel.",
       yourSkulls: "Jou skedels", newSkull: "Nuwe skedel", addSkull: "+ Voeg nog 'n skedel by", skullWord: "Skedel", subtotal: "Subtotaal", removeSkull: "Verwyder", addNote: "Wil jy meer as een skedel laat doen? Voeg hulle een vir een by.",
       s5: "Ekstras (opsioneel)",
       s6: "Jou besonderhede", namePh: "Jou naam en van (verpligtend)", needName: "Vul asseblief jou naam in sodat jy jou skatting kan stuur.", notesPh: "Enige idees of 'n kunsstyl wat jy in gedagte het?",
@@ -51,7 +51,7 @@
       cleanNote: "Once your skull arrives I assess it. If it was already cleaned properly, this cost falls away.",
       brandon: "My skull was cleaned by Skull Taxidermists",
       s4: "Shipping", shipNone: "No shipping needed", shipS: "Small", shipM: "Medium", shipL: "Large",
-      shipNote: "Shipping is for your whole order. It's an estimate and depends on the size of the parcel.",
+      shipNote: "Each skull ships in its own parcel. Shipping is an estimate and depends on the size of the skull.",
       yourSkulls: "Your skulls", newSkull: "New skull", addSkull: "+ Add another skull", skullWord: "Skull", subtotal: "Subtotal", removeSkull: "Remove", addNote: "Want more than one skull done? Add them one at a time.",
       s5: "Extras (optional)",
       s6: "Your details", namePh: "Your name and surname (required)", needName: "Please fill in your name so you can send your estimate.", notesPh: "Any ideas or an art style you have in mind?",
@@ -74,9 +74,9 @@
   /* ---------------- State ---------------- */
   var lang = "en";
   try { var saved = localStorage.getItem("sq-lang"); if (saved === "en" || saved === "af") lang = saved; } catch (e) {}
-  // An order holds one or more skulls; shipping, name and notes belong to the whole order.
-  function newSkull() { return { sp: null, skull: null, brandon: false, addons: {}, finish: {} }; }
-  var S = { skulls: [newSkull()], cur: 0, ship: "none" };
+  // An order holds one or more skulls, each shipped in its own parcel; name and notes belong to the whole order.
+  function newSkull() { return { sp: null, skull: null, brandon: false, addons: {}, finish: {}, ship: "none" }; }
+  var S = { skulls: [newSkull()], cur: 0 };
   function K() { return S.skulls[S.cur]; }
   function complete(k) { return k.sp !== null && k.skull !== null; }
   var TEMP = D.pricing === "temp";
@@ -140,10 +140,11 @@
 
   function renderShip() {
     var names = { S: t("shipS"), M: t("shipM"), L: t("shipL") };
-    var html = '<label class="choice"><input type="radio" name="ship" value="none"' + (S.ship === "none" ? " checked" : "") +
+    var k = K();
+    var html = '<label class="choice"><input type="radio" name="ship" value="none"' + (k.ship === "none" ? " checked" : "") +
       "><span>" + esc(t("shipNone")) + "</span></label>";
     D.shipping.forEach(function (s) {
-      html += '<label class="choice"><input type="radio" name="ship" value="' + s.id + '"' + (S.ship === s.id ? " checked" : "") +
+      html += '<label class="choice"><input type="radio" name="ship" value="' + s.id + '"' + (k.ship === s.id ? " checked" : "") +
         "><span>" + esc(names[s.id]) + '</span><span class="price">' + money(s.price) + "</span></label>";
     });
     $("shipChoices").innerHTML = html;
@@ -181,6 +182,11 @@
       add(t("lClean"), s[3], t("cleanTag"));
     }
     D.addons.forEach(function (x) { if (k.addons[x.id] && !x.hidden) add(lang === "af" ? x.af : x.en, x.price, tag("addons")); });
+    if (k.ship !== "none") {
+      var sh = D.shipping.filter(function (x) { return x.id === k.ship; })[0];
+      var nm = { S: t("shipS"), M: t("shipM"), L: t("shipL") }[k.ship];
+      add(t("lShip") + " (" + t("lSize") + ": " + nm.toLowerCase() + ")", sh.price, tag("shipping"));
+    }
     return { lines: L, total: total };
   }
 
@@ -196,14 +202,7 @@
       groups.push({ title: skullTitle(k, i), lines: q.lines, total: q.total });
       total += q.total;
     });
-    var ship = null;
-    if (S.ship !== "none") {
-      var sh = D.shipping.filter(function (x) { return x.id === S.ship; })[0];
-      var nm = { S: t("shipS"), M: t("shipM"), L: t("shipL") }[S.ship];
-      ship = { label: t("lShip") + " (" + t("lSize") + ": " + nm.toLowerCase() + ")", amt: sh.price, tag: tag("shipping") };
-      total += sh.price;
-    }
-    return { groups: groups, ship: ship, total: total };
+    return { groups: groups, total: total };
   }
 
   function renderTabs() {
@@ -252,10 +251,10 @@
     document.querySelectorAll("input[name=skull]").forEach(function (r) { r.checked = r.value === k.skull; });
 
     var go = complete(k);
-    ["stepClean", "stepAddons", "addMore"].forEach(function (id) { $(id).hidden = !go; });
+    ["stepClean", "stepAddons", "stepShip", "addMore"].forEach(function (id) { $(id).hidden = !go; });
     $("stepFinish").hidden = !go || !TEMP;
     var any = S.skulls.some(complete);
-    ["stepShip", "stepNotes", "summary"].forEach(function (id) { $(id).hidden = !any; });
+    ["stepNotes", "summary"].forEach(function (id) { $(id).hidden = !any; });
     var n = 0;
     document.querySelectorAll("main .card").forEach(function (c) { var el = c.querySelector(".n"); if (el && !c.hidden) el.textContent = ++n; });
 
@@ -269,6 +268,7 @@
       $("brandonChoice").hidden = k.skull !== "own";
       $("brandon").checked = k.brandon;
       renderAddons();
+      renderShip();
     }
     if (!any) return;
 
@@ -277,7 +277,6 @@
       html += '<tr class="grp"><td colspan="2">' + esc(g.title) + "</td></tr>" + g.lines.map(row).join("");
       if (multi) html += '<tr class="sub"><td>' + esc(t("subtotal")) + '</td><td class="amt">' + money(g.total) + "</td></tr>";
     });
-    if (o.ship) html += row(o.ship).replace("<tr>", '<tr class="order">');
     $("lines").innerHTML = html;
     $("totalVal").textContent = money(o.total);
 
@@ -298,7 +297,6 @@
       if (multi) m += t("subtotal") + ": " + money(g.total) + "\n";
       m += "\n";
     });
-    if (o.ship) m += "- " + o.ship.label + ": " + money(o.ship.amt) + "\n\n";
     m += "*" + t("waTotal") + ": " + money(o.total) + "*\n";
     if (notes) m += "\n" + t("waNotes") + ": " + notes + "\n";
     return m;
@@ -312,7 +310,7 @@
     if (el.id === "species") { k.sp = el.value === "" ? null : Number(el.value); }
     else if (el.name === "skull") { k.skull = el.value; if (k.skull !== "own") k.brandon = false; }
     else if (el.id === "brandon") { k.brandon = el.checked; }
-    else if (el.name === "ship") { S.ship = el.value; }
+    else if (el.name === "ship") { k.ship = el.value; }
     else if (el.dataset && el.dataset.addon) { k.addons[el.dataset.addon] = el.checked; }
     else if (el.dataset && el.dataset.finish) { k.finish[el.dataset.finish] = el.checked; }
     else return;
