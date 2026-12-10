@@ -58,7 +58,7 @@ window.SQ_DATA = {
     ["Civet", "Siviet", 3200, 800, 500],
     ["Crocodile", "Krokodil", 8100, 1800, 2000],
     ["Duiker", "Duiker", 2100, 700, 600],
-    ["Eland", "Eland", 7740, 1800, 2500],
+    ["Eland", "Eland", 7000, 1800, 2500],
     ["Elephant", "Olifant", 33750, 7500, 8000],
     ["Fallow Deer", "Damhert", 4125, 1250, 1000],
     ["Gemsbok", "Gemsbok", 4290, 1300, 800],
