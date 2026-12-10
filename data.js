@@ -36,11 +36,12 @@ window.SQ_DATA = {
     { id: "L", price: 800 }
   ],
 
+  // hidden: true takes an extra off the page for now. Delete it (or set false) to bring it back.
   addons: [
     { id: "care",  en: "Trophy Care 100ml",         af: "Trofeesorg 100ml",         price: 150 },
-    { id: "pedS",  en: "Pedestal mount - small",    af: "Staander - klein",         price: 350 },
-    { id: "pedM",  en: "Pedestal mount - medium",   af: "Staander - medium",        price: 650 },
-    { id: "pedL",  en: "Pedestal mount - large",    af: "Staander - groot",         price: 750 },
+    { id: "pedS",  en: "Pedestal mount - small",    af: "Staander - klein",         price: 350, hidden: true },
+    { id: "pedM",  en: "Pedestal mount - medium",   af: "Staander - medium",        price: 650, hidden: true },
+    { id: "pedL",  en: "Pedestal mount - large",    af: "Staander - groot",         price: 750, hidden: true },
     { id: "rush",  en: "Rush fee (queue priority)", af: "Spoedfooi (voorkeur in tou)", price: 1000 }
   ],
 

@@ -145,7 +145,7 @@
   }
 
   function renderAddons() {
-    $("addonChoices").innerHTML = D.addons.map(function (a) {
+    $("addonChoices").innerHTML = D.addons.filter(function (a) { return !a.hidden; }).map(function (a) {
       return '<label class="choice"><input type="checkbox" data-addon="' + a.id + '"' + (S.addons[a.id] ? " checked" : "") +
         "><span>" + esc(lang === "af" ? a.af : a.en) + '</span><span class="price">' + money(a.price) + "</span></label>";
     }).join("");
@@ -178,7 +178,7 @@
       var nm = { S: t("shipS"), M: t("shipM"), L: t("shipL") }[S.ship];
       add(t("lShip") + " (" + t("lSize") + ": " + nm.toLowerCase() + ")", sh.price, tag("shipping"));
     }
-    D.addons.forEach(function (a) { if (S.addons[a.id]) add(lang === "af" ? a.af : a.en, a.price, tag("addons")); });
+    D.addons.forEach(function (a) { if (S.addons[a.id] && !a.hidden) add(lang === "af" ? a.af : a.en, a.price, tag("addons")); });
     return { lines: L, total: total };
   }
 
