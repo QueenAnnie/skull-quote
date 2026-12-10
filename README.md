@@ -9,4 +9,6 @@ A public estimate page for AR Skulls (Ané Remmers). Clients pick a species, the
 - **Photos:** see `photos/README.md`.
 - **Languages:** Afrikaans by default, with an EN switch. The text is at the top of `app.js`.
 
+After changing `app.js`, `data.js` or `styles.css`, bump the `?v=` number on their links in `index.html`, so phones load the new version instead of an old saved copy.
+
 Hosted with GitHub Pages (Settings > Pages > Deploy from branch `main`, folder `/ (root)`).
