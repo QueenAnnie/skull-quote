@@ -143,7 +143,7 @@ body { min-height: 100vh; }
       #000;
   }
   /* Title at the top, paragraph centred in the space between the title and step 1. */
-  .hero { display: flex; flex-direction: column; min-height: calc(100vw + 60px); padding-bottom: 0; }
+  .hero { display: flex; flex-direction: column; min-height: calc(100vw + 50px); padding-bottom: 0; }
   .hero p { margin-top: auto; margin-bottom: auto; text-shadow: 0 1px 3px #000, 0 2px 20px rgba(0,0,0,.95); }
   .card { background: rgba(14,14,13,.80); }
 }
