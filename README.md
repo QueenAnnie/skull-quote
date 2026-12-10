@@ -11,4 +11,4 @@ A public estimate page for AR Skulls (Ané Remmers). Clients pick a species, the
 
 After changing `app.js`, `data.js` or `styles.css`, bump the `?v=` number on their links in `index.html`, so phones load the new version instead of an old saved copy.
 
-Hosted with GitHub Pages (Settings > Pages > Deploy from branch `main`, folder `/ (root)`).
+Live at **https://quote.arskulls.com** (CNAME `quote` → `queenannie.github.io`, set in the Axxess client panel under DNS Zones). Hosted with GitHub Pages (Settings > Pages > Deploy from branch `main`, folder `/ (root)`).

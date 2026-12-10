@@ -90,7 +90,7 @@ The client works through these steps in order. Each step appears once the previo
 
 - **UR-23** All prices, the live price list, the WhatsApp number, the holiday date and the estimate/fixed switches live in a single file (`data.js`).
 - **UR-24** Prices are copied by hand from Ané's CRM when they change, usually once or twice a year when the cleaning price list changes. The site does not connect to the CRM.
-- **UR-25** Hosting is GitHub Pages, at no cost. Changes go live a minute or two after they are saved to the repo.
+- **UR-25** Hosting is GitHub Pages, at no cost, at **quote.arskulls.com** (a CNAME record `quote` → `queenannie.github.io` in the Axxess DNS zone; the main site arskulls.com stays at Axxess). The old github.io link forwards there. Changes go live a minute or two after they are saved to the repo.
 
 ## 12. Devices
 
@@ -101,3 +101,4 @@ The client works through these steps in order. Each step appears once the previo
 - Ané to check the Afrikaans wording and species names.
 - Ané to supply species photos.
 - Decide whether to link to Skull Quote from arskulls.com.
+- If the repo is ever deleted, delete the `quote` CNAME record at Axxess too, so nobody else can take over the subdomain.
