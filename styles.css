@@ -147,3 +147,16 @@ body { min-height: 100vh; }
   .hero p { margin-top: auto; margin-bottom: auto; text-shadow: 0 1px 3px #000, 0 2px 20px rgba(0,0,0,.95); }
   .card { background: rgba(14,14,13,.80); }
 }
+
+/* Species picker: draw it ourselves instead of using the phone's built-in style,
+   so "Choose a species..." renders as crisp as the rest of the page. */
+select {
+  -webkit-appearance: none; appearance: none;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--serif); font-weight: 500; font-size: 19px; color: var(--ink);
+  padding-right: 44px; cursor: pointer;
+  background-color: #000;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23cfccb6' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+body { -webkit-font-smoothing: antialiased; }
