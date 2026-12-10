@@ -80,7 +80,7 @@
 
   var PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0f0f0f"/>' +
-    '<g fill="none" stroke="#c9a24b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".8">' +
+    '<g fill="none" stroke="#cfccb6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".8">' +
     '<path d="M100 28c-34 0-58 24-58 56 0 20 9 34 22 43v21h72v-21c13-9 22-23 22-43 0-32-24-56-58-56z"/>' +
     '<circle cx="76" cy="92" r="13"/><circle cx="124" cy="92" r="13"/><path d="M100 110l-8 18h16z"/>' +
     '<path d="M82 148v16M100 148v16M118 148v16"/></g></svg>');
