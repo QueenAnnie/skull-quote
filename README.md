@@ -1,2 +1,11 @@
-# skull-quote
-self quoting system for clients of AR Skulls
+# Skull Quote
+
+A public estimate page for AR Skulls (Ané Remmers). Clients pick a species, the skull and extras, see an estimate and send it to Ané on WhatsApp.
+
+- **Prices:** all in `data.js`. Only client-facing prices go here, because this repo is public.
+- **Estimate or fixed price:** the `estimate` switches in `data.js`.
+- **Holiday banner:** `holidayResumes` in `data.js`. It hides itself after that date.
+- **Photos:** see `photos/README.md`.
+- **Languages:** Afrikaans by default, with an EN switch. The text is at the top of `app.js`.
+
+Hosted with GitHub Pages (Settings > Pages > Deploy from branch `main`, folder `/ (root)`).

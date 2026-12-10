@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skull Quote | AR Skulls</title>
+<meta name="description" content="Kry jou eie skatting vir 'n handgeverfde skedel deur Ané Remmers. / Get your own estimate for a hand-painted skull by Ané Remmers.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="https://arskulls.com" target="_blank" rel="noopener">AR Skulls</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="af" class="on">AF</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<div class="holiday" id="holiday"></div>
+
+<main>
+  <section class="hero">
+    <h1 data-t="title"></h1>
+    <p data-t="intro"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">1</span><span data-t="s1"></span></h2>
+    <label class="field">
+      <select id="species"></select>
+    </label>
+    <div class="photo" id="photoWrap">
+      <img id="photo" alt="">
+      <p class="small" data-t="photoNote"></p>
+    </div>
+  </section>
+
+  <section class="card" id="stepSkull" hidden>
+    <h2><span class="n">2</span><span data-t="s2"></span></h2>
+    <div class="choices" id="skullChoices">
+      <label class="choice"><input type="radio" name="skull" value="own"><span data-t="ownSkull"></span></label>
+      <label class="choice" id="sourceChoice"><input type="radio" name="skull" value="source"><span data-t="sourceSkull"></span></label>
+    </div>
+    <p class="small" id="noSource" data-t="noSource" hidden></p>
+    <p class="small" id="sourceNote" data-t="sourceNote" hidden></p>
+  </section>
+
+  <section class="card" id="stepClean" hidden>
+    <h2><span class="n">3</span><span data-t="s3"></span></h2>
+    <p data-t="cleanIntro"></p>
+    <p class="small" data-t="cleanNote"></p>
+    <label class="choice wide" id="brandonChoice">
+      <input type="checkbox" id="brandon"><span id="brandonLabel"></span>
+    </label>
+  </section>
+
+  <section class="card" id="stepShip" hidden>
+    <h2><span class="n">4</span><span data-t="s4"></span></h2>
+    <div class="choices" id="shipChoices"></div>
+    <p class="small" data-t="shipNote"></p>
+  </section>
+
+  <section class="card" id="stepAddons" hidden>
+    <h2><span class="n">5</span><span data-t="s5"></span></h2>
+    <div class="choices" id="addonChoices"></div>
+  </section>
+
+  <section class="card" id="stepNotes" hidden>
+    <h2><span class="n">6</span><span data-t="s6"></span></h2>
+    <label class="field"><input type="text" id="name" data-ph="namePh" autocomplete="name"></label>
+    <label class="field"><textarea id="notes" rows="3" data-ph="notesPh"></textarea></label>
+  </section>
+
+  <section class="card summary" id="summary" hidden>
+    <h2 data-t="sumTitle"></h2>
+    <table id="lines"></table>
+    <div class="total"><span data-t="total"></span><strong id="totalVal"></strong></div>
+    <p class="small" data-t="disclaimer"></p>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener" data-t="sendWa"></a>
+    <p class="small center" data-t="waNote"></p>
+  </section>
+</main>
+
+<footer>
+  <a href="https://arskulls.com" target="_blank" rel="noopener">arskulls.com</a>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
