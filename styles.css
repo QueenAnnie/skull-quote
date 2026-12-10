@@ -133,3 +133,15 @@ body {
 .card { background: rgba(14,14,13,.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 html { background: #000; }
 body { min-height: 100vh; }
+
+/* Phones: show the skull bigger and brighter, with room for its face between the title and step 1. */
+@media (max-width: 600px) {
+  body {
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,.10) 0, rgba(0,0,0,.18) 60%, rgba(0,0,0,.45) 150vw, #000 225vw),
+      url("img/bg.jpg") center -40px / 125% auto no-repeat,
+      #000;
+  }
+  .hero { padding-bottom: 62vw; }
+  .card { background: rgba(14,14,13,.80); }
+}
