@@ -42,7 +42,7 @@ window.SQ_DATA = {
     { id: "pedS",  en: "Pedestal mount - small",    af: "Staander - klein",         price: 350, hidden: true },
     { id: "pedM",  en: "Pedestal mount - medium",   af: "Staander - medium",        price: 650, hidden: true },
     { id: "pedL",  en: "Pedestal mount - large",    af: "Staander - groot",         price: 750, hidden: true },
-    { id: "rush",  en: "Rush fee (queue priority)", af: "Spoedfooi (voorkeur in tou)", price: 1000 }
+    { id: "rush",  en: "Rush fee (queue priority)", af: "Spoedfooi (voorkeur in tou)", price: 1000, hidden: true }
   ],
 
   species: [
