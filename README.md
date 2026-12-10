@@ -7,7 +7,7 @@ A public estimate page for AR Skulls (Ané Remmers). Clients pick a species, the
 - **Estimate or fixed price:** the `estimate` switches in `data.js`.
 - **Holiday banner:** `holidayResumes` in `data.js`. It hides itself after that date.
 - **Photos:** see `photos/README.md`.
-- **Languages:** Afrikaans by default, with an EN switch. The text is at the top of `app.js`.
+- **Languages:** English by default, with an AF switch. The text is at the top of `app.js`.
 
 After changing `app.js`, `data.js` or `styles.css`, bump the `?v=` number on their links in `index.html`, so phones load the new version instead of an old saved copy.
 

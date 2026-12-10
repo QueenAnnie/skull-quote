@@ -1,7 +1,7 @@
 (function () {
   var D = window.SQ_DATA;
 
-  /* ---------------- Text (Afrikaans is the default) ---------------- */
+  /* ---------------- Text (English is the default) ---------------- */
   var T = {
     af: {
       title: "Skull Quote",
@@ -70,7 +70,7 @@
   };
 
   /* ---------------- State ---------------- */
-  var lang = "af";
+  var lang = "en";
   try { var saved = localStorage.getItem("sq-lang"); if (saved === "en" || saved === "af") lang = saved; } catch (e) {}
   var S = { sp: null, skull: null, brandon: false, ship: "none", addons: {}, finish: {} };
   var TEMP = D.pricing === "temp";

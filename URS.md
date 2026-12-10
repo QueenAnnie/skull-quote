@@ -26,8 +26,8 @@ The estimate is not a final quote. Ané confirms every final quote personally.
 
 ## 4. Language
 
-- **UR-03** Afrikaans is the default language.
-- **UR-04** A visible switch lets the client change to English (and back). The page remembers the choice on that device.
+- **UR-03** English is the default language.
+- **UR-04** A visible switch lets the client change to Afrikaans (and back). The page remembers the choice on that device.
 
 ## 5. Holiday notice
 
