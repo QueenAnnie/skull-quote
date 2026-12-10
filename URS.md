@@ -82,6 +82,7 @@ The client works through these steps in order. Each step appears once the previo
 ## 10. Privacy and data
 
 - **UR-21** The site is public. It contains **only client-facing prices**. Ané's costs (including what she pays Skull Taxidermists) and margins must never be added to this site or repo.
+- **UR-21a** The page is hidden from search engines (`noindex, nofollow`), so only people with the link find it.
 - **UR-22** The page stores nothing about clients. Nothing is sent anywhere except through the WhatsApp message the client chooses to send.
 
 ## 11. Maintenance
