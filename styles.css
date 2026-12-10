@@ -116,3 +116,20 @@ tr.grp td { padding-top: 16px; border-bottom: 1px solid #4a4840; color: var(--st
 tr.sub td { font-weight: 600; color: var(--stone); }
 tr.sub td:first-child { font-style: italic; }
 tr.order td { padding-top: 16px; border-top: 1px solid #4a4840; }
+
+/* ---------- Background photo ----------
+   The skull sits behind the top of the page and scrolls with it (not fixed),
+   fading into black so the cards and text stay easy to read. */
+body {
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.30) 0, rgba(0,0,0,.55) 45vh, #000 min(1300px, 150vw)),
+    url("img/bg.jpg") center top / min(100%, 820px) auto no-repeat,
+    #000;
+}
+.top { background: rgba(0,0,0,.55); }
+.holiday { background: rgba(43,40,38,.85); }
+.hero { padding-top: 52px; padding-bottom: 28px; }
+.hero h1, .hero p { text-shadow: 0 2px 18px rgba(0,0,0,.9); }
+.card { background: rgba(14,14,13,.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+html { background: #000; }
+body { min-height: 100vh; }
