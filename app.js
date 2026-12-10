@@ -9,8 +9,7 @@
       holiday: "Ek is tans met vakansie en hervat eers na {date}.",
       s1: "Kies jou spesie", pick: "Kies 'n spesie...",
       photoNote: "Foto's van elke spesie volg binnekort.",
-      sFinish: "Kunsafwerking (opsioneel)", finishNote: "Voeg ekstra afwerking by jou kunswerk. Die pryse is volgens die grootte van jou spesie.",
-      lArtBase: "Kunswerk (basis)",
+      sFinish: "Kunsafwerking (opsioneel)", finishNote: "Kies enige ekstra afwerking vir jou kunswerk. Dit word by jou kunswerk se skatting ingesluit.",
       s2: "Die skedel", ownSkull: "Ek het my eie skedel", sourceSkull: "Spoor asseblief 'n skedel vir my op",
       noSource: "Ek kan ongelukkig nie hierdie spesie opspoor nie. Jy sal jou eie skedel moet hê.",
       sourceNote: "Opspoor: die werklike koste van die skedel plus 'n nie-terugbetaalbare bespreekingsfooi van R300 (aan jou gekrediteer as die projek voltooi word). Die skedelkoste hier is net 'n skatting.",
@@ -42,8 +41,7 @@
       holiday: "I'm currently on holiday and will only resume after {date}.",
       s1: "Choose your species", pick: "Choose a species...",
       photoNote: "Photos of each species are coming soon.",
-      sFinish: "Art finishes (optional)", finishNote: "Add extra finishes to your artwork. Prices are based on the size of your species.",
-      lArtBase: "Artwork (base)",
+      sFinish: "Art finishes (optional)", finishNote: "Choose any extra finishes for your artwork. They are included in your artwork estimate.",
       s2: "The skull", ownSkull: "I have my own skull", sourceSkull: "Please source a skull for me",
       noSource: "Unfortunately I can't source this species. You'll need to have your own skull.",
       sourceNote: "Sourcing: the actual cost of the skull plus a non-refundable booking fee of R300 (credited to you if the project is completed). The skull cost here is only an estimate.",
@@ -159,8 +157,13 @@
     function add(label, amt, tg) { L.push({ label: label, amt: amt, tag: tg }); total += amt; }
 
     var a = art(s);
-    add(TEMP ? t("lArtBase") : t("lArt"), a.base, tag("art"));
-    a.extras.forEach(function (x) { if (S.finish[x.id]) add(x.label, x.price, tag("art")); });
+    // Art finishes are folded into one artwork amount, so their prices are never shown separately.
+    var chosen = a.extras.filter(function (x) { return S.finish[x.id]; });
+    var artTotal = chosen.reduce(function (sum, x) { return sum + x.price; }, a.base);
+    var artLabel = chosen.length
+      ? t("lArt").replace(/\)$/, ", " + chosen.map(function (x) { return x.label.toLowerCase(); }).join(", ") + ")")
+      : t("lArt");
+    add(artLabel, artTotal, tag("art"));
     if (S.skull === "source") {
       add(t("lSource"), s[4], tag("sourcing"));
       add(t("lFee"), D.sourcingFee, t("feeTag"));
@@ -213,7 +216,7 @@
     if (TEMP) {
       $("finishChoices").innerHTML = art(s).extras.map(function (x) {
         return '<label class="choice"><input type="checkbox" data-finish="' + x.id + '"' + (S.finish[x.id] ? " checked" : "") +
-          "><span>" + esc(x.label) + '</span><span class="price">' + money(x.price) + "</span></label>";
+          "><span>" + esc(x.label) + "</span></label>";
       }).join("");
     }
 

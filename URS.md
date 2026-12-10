@@ -56,6 +56,7 @@ The client works through these steps in order. Each step appears once the previo
   - Gold leaf: 7.5%
   - Flower crown: 25%
   Base + texture + gold leaf comes to about 2% below the main art price; the flower crown goes on top. In main pricing, the art finishes step is hidden.
+- **UR-07c Art finish prices are never shown**: the client only ticks the finishes they want. The estimate shows one artwork amount that includes them (for example "Artwork (hand-painted, texture, gold leaf)"), so no finish is priced separately on screen or in the WhatsApp message. The other extras (Trophy Care, pedestal mounts, rush fee) and shipping still show their prices.
 - **UR-08 Sourcing**: available only for species Ané can source. For those species, the quote adds:
   - the skull cost (an estimate), and
   - a non-refundable R300 booking fee, credited to the client if the project is completed.
