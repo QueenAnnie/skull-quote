@@ -138,10 +138,12 @@ body { min-height: 100vh; }
 @media (max-width: 600px) {
   body {
     background:
-      linear-gradient(to bottom, rgba(0,0,0,.10) 0, rgba(0,0,0,.18) 60%, rgba(0,0,0,.45) 150vw, #000 225vw),
+      linear-gradient(to bottom, rgba(0,0,0,.28) 0, rgba(0,0,0,.36) 60%, rgba(0,0,0,.55) 150vw, #000 225vw),
       url("img/bg.jpg") center -40px / 125% auto no-repeat,
       #000;
   }
-  .hero { padding-bottom: 62vw; }
+  /* Title at the top, paragraph centred in the space between the title and step 1. */
+  .hero { display: flex; flex-direction: column; min-height: 100vw; padding-bottom: 0; }
+  .hero p { margin-top: auto; margin-bottom: auto; text-shadow: 0 1px 3px #000, 0 2px 20px rgba(0,0,0,.95); }
   .card { background: rgba(14,14,13,.80); }
 }
