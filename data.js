@@ -15,6 +15,21 @@ window.SQ_DATA = {
 
   sourcingFee: 300, // non-refundable booking fee, credited if the project completes
 
+  /* ---- WHICH PRICE LIST IS LIVE ----
+     "main" = the original art prices (artPrice below), no art extras.
+     "temp" = artPrice minus baseDiscount, plus optional art extras (a % of that base).
+     To go back to the main prices, change "temp" to "main". Nothing else needs to change. */
+  pricing: "temp",
+  temp: {
+    baseDiscount: 0.20,
+    roundTo: 10,
+    extras: [
+      { id: "texture", en: "Texture",      af: "Tekstuur",  pct: 0.15 },
+      { id: "gold",    en: "Gold leaf",    af: "Bladgoud",  pct: 0.075 },
+      { id: "crown",   en: "Flower crown", af: "Blomkroon", pct: 0.25 }
+    ]
+  },
+
   shipping: [
     { id: "S", price: 300 },
     { id: "M", price: 600 },

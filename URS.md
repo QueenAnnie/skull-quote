@@ -1,7 +1,7 @@
 # Skull Quote: User Requirements Specification (URS)
 
 **Owner:** Ané Remmers, AR Skulls (Johannesburg), arskulls.com
-**Version:** 1.0, 10 December 2026
+**Version:** 1.1, 10 December 2026
 **Status:** Built, awaiting Ané's review before going live
 
 ---
@@ -40,15 +40,22 @@ The client works through these steps in order. Each step appears once the previo
 
 1. **Species**: choose from the species list. A photo of the species is shown (see section 8).
 2. **The skull**: "I have my own skull" or "Please source a skull for me".
-3. **Cleaning**: always included (see section 7).
-4. **Shipping**: no shipping, or Small, Medium or Large.
-5. **Extras** (optional): Trophy Care, Pedestal mounts (S/M/L), Rush fee.
-6. **Details** (optional): the client's name and any ideas or art style.
-7. **Estimate**: a line-by-line breakdown and a total, then the WhatsApp button.
+3. **Art finishes** (optional, temporary pricing only): texture, gold leaf, flower crown.
+4. **Cleaning**: always included (see section 7).
+5. **Shipping**: no shipping, or Small, Medium or Large.
+6. **Extras** (optional): Trophy Care, Pedestal mounts (S/M/L), Rush fee.
+7. **Details** (optional): the client's name and any ideas or art style.
+8. **Estimate**: a line-by-line breakdown and a total, then the WhatsApp button.
 
 ## 7. Pricing rules
 
 - **UR-07 Artwork**: one price per species, shown as an estimate. The art style does not change the estimate; Ané sets the final art price.
+- **UR-07a Two price lists**: the site holds the **main** price list and a **temporary** one, switched with one setting (`pricing` in `data.js`). The original pricing is also kept on the `original-pricing` branch in GitHub.
+- **UR-07b Temporary pricing** (live from 10 December 2026): the art base is the main art price less 20%, rounded to R10. The client can add optional art finishes, each a percentage of that base, rounded to R10:
+  - Texture: 15%
+  - Gold leaf: 7.5%
+  - Flower crown: 25%
+  Base + texture + gold leaf comes to about 2% below the main art price; the flower crown goes on top. In main pricing, the art finishes step is hidden.
 - **UR-08 Sourcing**: available only for species Ané can source. For those species, the quote adds:
   - the skull cost (an estimate), and
   - a non-refundable R300 booking fee, credited to the client if the project is completed.
@@ -78,7 +85,7 @@ The client works through these steps in order. Each step appears once the previo
 
 ## 11. Maintenance
 
-- **UR-23** All prices, the WhatsApp number, the holiday date and the estimate/fixed switches live in a single file (`data.js`).
+- **UR-23** All prices, the live price list, the WhatsApp number, the holiday date and the estimate/fixed switches live in a single file (`data.js`).
 - **UR-24** Prices are copied by hand from Ané's CRM when they change, usually once or twice a year when the cleaning price list changes. The site does not connect to the CRM.
 - **UR-25** Hosting is GitHub Pages, at no cost. Changes go live a minute or two after they are saved to the repo.
 

@@ -9,6 +9,8 @@
       holiday: "Ek is tans met vakansie en hervat eers na {date}.",
       s1: "Kies jou spesie", pick: "Kies 'n spesie...",
       photoNote: "Foto's van elke spesie volg binnekort.",
+      sFinish: "Kunsafwerking (opsioneel)", finishNote: "Voeg ekstra afwerking by jou kunswerk. Die pryse is volgens die grootte van jou spesie.",
+      lArtBase: "Kunswerk (basis)",
       s2: "Die skedel", ownSkull: "Ek het my eie skedel", sourceSkull: "Spoor asseblief 'n skedel vir my op",
       noSource: "Ek kan ongelukkig nie hierdie spesie opspoor nie. Jy sal jou eie skedel moet hê.",
       sourceNote: "Opspoor: die werklike koste van die skedel plus 'n nie-terugbetaalbare bespreekingsfooi van R300 (aan jou gekrediteer as die projek voltooi word). Die skedelkoste hier is net 'n skatting.",
@@ -40,6 +42,8 @@
       holiday: "I'm currently on holiday and will only resume after {date}.",
       s1: "Choose your species", pick: "Choose a species...",
       photoNote: "Photos of each species are coming soon.",
+      sFinish: "Art finishes (optional)", finishNote: "Add extra finishes to your artwork. Prices are based on the size of your species.",
+      lArtBase: "Artwork (base)",
       s2: "The skull", ownSkull: "I have my own skull", sourceSkull: "Please source a skull for me",
       noSource: "Unfortunately I can't source this species. You'll need to have your own skull.",
       sourceNote: "Sourcing: the actual cost of the skull plus a non-refundable booking fee of R300 (credited to you if the project is completed). The skull cost here is only an estimate.",
@@ -70,7 +74,18 @@
   /* ---------------- State ---------------- */
   var lang = "af";
   try { var saved = localStorage.getItem("sq-lang"); if (saved === "en" || saved === "af") lang = saved; } catch (e) {}
-  var S = { sp: null, skull: null, brandon: false, ship: "none", addons: {} };
+  var S = { sp: null, skull: null, brandon: false, ship: "none", addons: {}, finish: {} };
+  var TEMP = D.pricing === "temp";
+
+  // Art price for a species: the main price, or (temp) a discounted base plus % extras.
+  function art(s) {
+    if (!TEMP) return { base: s[2], extras: [] };
+    var r = D.temp.roundTo || 1, rnd = function (x) { return Math.round(x / r) * r; };
+    var base = rnd(s[2] * (1 - D.temp.baseDiscount));
+    return { base: base, extras: D.temp.extras.map(function (x) {
+      return { id: x.id, label: lang === "af" ? x.af : x.en, price: rnd(base * x.pct) };
+    }) };
+  }
 
   var $ = function (id) { return document.getElementById(id); };
   var t = function (k) { return T[lang][k]; };
@@ -143,7 +158,9 @@
     var s = D.species[S.sp], L = [], total = 0;
     function add(label, amt, tg) { L.push({ label: label, amt: amt, tag: tg }); total += amt; }
 
-    add(t("lArt"), s[2], tag("art"));
+    var a = art(s);
+    add(TEMP ? t("lArtBase") : t("lArt"), a.base, tag("art"));
+    a.extras.forEach(function (x) { if (S.finish[x.id]) add(x.label, x.price, tag("art")); });
     if (S.skull === "source") {
       add(t("lSource"), s[4], tag("sourcing"));
       add(t("lFee"), D.sourcingFee, t("feeTag"));
@@ -188,7 +205,17 @@
 
     var go = has && S.skull !== null;
     ["stepClean", "stepShip", "stepAddons", "stepNotes", "summary"].forEach(function (id) { $(id).hidden = !go; });
+    $("stepFinish").hidden = !go || !TEMP;
+    var n = 0;
+    document.querySelectorAll("main .card").forEach(function (c) { var el = c.querySelector(".n"); if (el && !c.hidden) el.textContent = ++n; });
     if (!go) return;
+
+    if (TEMP) {
+      $("finishChoices").innerHTML = art(s).extras.map(function (x) {
+        return '<label class="choice"><input type="checkbox" data-finish="' + x.id + '"' + (S.finish[x.id] ? " checked" : "") +
+          "><span>" + esc(x.label) + '</span><span class="price">' + money(x.price) + "</span></label>";
+      }).join("");
+    }
 
     $("brandonChoice").hidden = S.skull !== "own";
     $("brandon").checked = S.brandon;
@@ -222,6 +249,7 @@
     else if (el.id === "brandon") { S.brandon = el.checked; }
     else if (el.name === "ship") { S.ship = el.value; }
     else if (el.dataset && el.dataset.addon) { S.addons[el.dataset.addon] = el.checked; }
+    else if (el.dataset && el.dataset.finish) { S.finish[el.dataset.finish] = el.checked; }
     else return;
     render();
   });

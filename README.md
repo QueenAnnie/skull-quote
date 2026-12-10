@@ -3,6 +3,7 @@
 A public estimate page for AR Skulls (Ané Remmers). Clients pick a species, the skull and extras, see an estimate and send it to Ané on WhatsApp.
 
 - **Prices:** all in `data.js`. Only client-facing prices go here, because this repo is public.
+- **Which price list is live:** `pricing` in `data.js` (`"temp"` or `"main"`). The original pricing is also saved on the `original-pricing` branch.
 - **Estimate or fixed price:** the `estimate` switches in `data.js`.
 - **Holiday banner:** `holidayResumes` in `data.js`. It hides itself after that date.
 - **Photos:** see `photos/README.md`.
